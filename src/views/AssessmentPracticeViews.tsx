@@ -127,14 +127,28 @@ export function AssessmentsHubView({
             {examEligibility.unlocked ? <Unlock className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
             Final Exam · 75 items · 75 mins — {examEligibility.reason}
           </span>
-          {examAttempts.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3">
+            {examAttempts.length > 0 && (
+              <button
+                onClick={() => onViewAttempt(examAttempts[0], 'exam')}
+                className="font-bold text-[#0B5B46] underline dark:text-emerald-300"
+              >
+                Review latest exam
+              </button>
+            )}
             <button
-              onClick={() => onViewAttempt(examAttempts[0], 'exam')}
-              className="font-bold text-[#0B5B46] underline dark:text-emerald-300"
+              disabled={!examEligibility.unlocked}
+              onClick={onStartExam}
+              title={examEligibility.unlocked ? 'Start the comprehensive final exam' : examEligibility.reason}
+              className={`rounded-lg px-3 py-2 text-[10px] font-extrabold text-white transition ${
+                examEligibility.unlocked
+                  ? 'bg-[#F45B5B] hover:bg-[#E34A4A]'
+                  : 'cursor-not-allowed bg-[#F45B5B]/50'
+              }`}
             >
-              Review latest exam
+              {inProgressExam ? 'Resume Exam' : isTeacher ? 'Preview Exam' : 'Take Final Exam'}
             </button>
-          )}
+          </div>
         </div>
 
         <div className="space-y-2">
@@ -182,18 +196,6 @@ export function AssessmentsHubView({
                     className="flex-1 rounded-lg bg-[#D4AF37] px-3 py-2 text-[10px] font-extrabold text-[#253C2F] transition hover:bg-[#E5C158] sm:min-w-20"
                   >
                     Take Quiz
-                  </button>
-                  <button
-                    disabled={!examEligibility.unlocked}
-                    onClick={onStartExam}
-                    title={examEligibility.unlocked ? 'Start the comprehensive final exam' : examEligibility.reason}
-                    className={`flex-1 rounded-lg px-3 py-2 text-[10px] font-extrabold text-white transition sm:min-w-20 ${
-                      examEligibility.unlocked
-                        ? 'bg-[#F45B5B] hover:bg-[#E34A4A]'
-                        : 'cursor-not-allowed bg-[#F45B5B]/50'
-                    }`}
-                  >
-                    {inProgressExam ? 'Resume Exam' : isTeacher ? 'Preview Exam' : 'Take Exam'}
                   </button>
                 </div>
               </div>
